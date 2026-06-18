@@ -180,21 +180,22 @@ try:
 
 
     new_student = pd.DataFrame({
-        "Study_Hours_Per_Day": [study_hours],
-        "Attendance_Rate_Percentage": [attendance],
-        "Sleep_Hours_Per_Day": [sleep_hours],
-        "Extracurricular_Hours_Per_Week": [extra_hours],
-        "Stress_Level": [stress]
-    })
-
+    "Study_Hours_Per_Day": [study_hours],
+    "Attendance_Rate_Percentage": [attendance],
+    "Sleep_Hours_Per_Day": [sleep_hours],
+    "Extracurricular_Hours_Per_Week": [extra_hours],
+    "Stress_Level_Low": [1 if stress.lower() == "low" else 0],
+    "Stress_Level_Moderate": [1 if stress.lower() == "moderate" else 0]
+})
 
     prediction = model.predict(new_student)
 
     print("Predicted Exam Score:", prediction[0])
 
 
-except:
-    print("Invalid input. Please enter correct values.")
+except Exception as e:
+    print("Error:", e)
+     
 
 X.columns
 
